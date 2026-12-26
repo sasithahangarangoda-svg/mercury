@@ -1,0 +1,820 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --app-font-scale: 1;
+  --radius: 0.625rem;
+
+  /*
+   * macOS-like:
+   * primary — interactive + subtle chrome tint
+   * secondary — soft fill
+   * tertiary — muted labels
+   * accent — mirrors primary for highlights
+   */
+  --primary: #007aff;
+  --primary-foreground: #ffffff;
+  --secondary: color-mix(in srgb, var(--primary) 4%, #e8e8ed);
+  --secondary-foreground: #1d1d1f;
+  --tertiary: #86868b;
+  --tertiary-foreground: #ffffff;
+  --accent: #007aff;
+  --accent-foreground: #ffffff;
+
+  --background: color-mix(in srgb, var(--primary) 3.5%, #f5f5f7);
+  --foreground: #1d1d1f;
+  --card: color-mix(in srgb, var(--primary) 1%, #ffffff);
+  --card-foreground: #1d1d1f;
+  --popover: #ffffff;
+  --popover-foreground: #1d1d1f;
+  --muted: color-mix(in srgb, var(--primary) 3%, #f0f0f2);
+  --muted-foreground: #86868b;
+  --destructive: #ff3b30;
+  --border: color-mix(in srgb, var(--primary) 7%, #d8d8dc);
+  --input: #ffffff;
+  --ring: color-mix(in srgb, var(--primary) 40%, transparent);
+
+  --brand-navy: #1d1d1f;
+  --brand-blue: var(--primary);
+  --brand-teal: #30b0c7;
+  --brand-amber: #ff9f0a;
+  --brand-soft-blue: color-mix(in srgb, var(--primary) 10%, transparent);
+  --brand-soft-teal: rgba(48, 176, 199, 0.12);
+  --brand-soft-orange: rgba(255, 159, 10, 0.12);
+  --brand-soft-rose: rgba(255, 59, 48, 0.1);
+  --brand-text-soft: #86868b;
+  --brand-surface: var(--card);
+  --brand-surface-soft: color-mix(in srgb, var(--primary) 3%, #f5f5f7);
+  --brand-surface-secondary: var(--card);
+  --brand-surface-tertiary: color-mix(in srgb, var(--primary) 2.5%, #f0f0f2);
+  --brand-surface-accent: var(--card);
+  --brand-line: color-mix(in srgb, var(--primary) 8%, #d2d2d7);
+  --success: #34c759;
+  --success-foreground: #ffffff;
+  --danger: #ff3b30;
+  --danger-foreground: #ffffff;
+
+  --macos-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 3px color-mix(in srgb, var(--primary) 6%, transparent);
+  --macos-shadow-lg: 0 4px 16px color-mix(in srgb, var(--primary) 8%, transparent);
+  --macos-toolbar-h: 3.25rem;
+  --macos-sidebar-w: 15rem;
+  --macos-sidebar-bg: color-mix(in srgb, var(--primary) 4%, #ececef);
+  --macos-content-bg: var(--card);
+  --macos-window-bg: color-mix(in srgb, var(--primary) 4%, #f2f2f5);
+
+  --sidebar: var(--macos-sidebar-bg);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: color-mix(in srgb, var(--primary) 12%, transparent);
+  --sidebar-accent-foreground: var(--primary);
+  --sidebar-border: color-mix(in srgb, var(--primary) 6%, #d8d8dc);
+  --sidebar-ring: var(--ring);
+}
+
+/* Accent packs — chrome wash follows --primary */
+html:not(.dark)[data-accent="ocean"] {
+  --primary: #64d2ff;
+  --accent: #64d2ff;
+  --primary-foreground: #003a4a;
+  --accent-foreground: #003a4a;
+}
+
+html:not(.dark)[data-accent="mint"] {
+  --primary: #30d158;
+  --accent: #30d158;
+  --sidebar-accent-foreground: #0b5c2a;
+}
+
+html:not(.dark)[data-accent="indigo"] {
+  --primary: #5856d6;
+  --accent: #5856d6;
+}
+
+html:not(.dark)[data-accent="purple"] {
+  --primary: #af52de;
+  --accent: #af52de;
+}
+
+html:not(.dark)[data-accent="pink"] {
+  --primary: #ff2d55;
+  --accent: #ff2d55;
+}
+
+html:not(.dark)[data-accent="orange"] {
+  --primary: #ff9f0a;
+  --accent: #ff9f0a;
+  --primary-foreground: #1d1d1f;
+  --accent-foreground: #1d1d1f;
+}
+
+html:not(.dark)[data-accent="slate"] {
+  --primary: #636366;
+  --accent: #636366;
+  --sidebar-accent-foreground: #1d1d1f;
+}
+
+html.dark {
+  --primary: #0a84ff;
+  --primary-foreground: #ffffff;
+  --secondary: color-mix(in srgb, var(--primary) 5%, #2c2c2e);
+  --secondary-foreground: #f5f5f7;
+  --tertiary: #98989d;
+  --tertiary-foreground: #1c1c1e;
+  --accent: #0a84ff;
+  --accent-foreground: #ffffff;
+
+  --background: color-mix(in srgb, var(--primary) 4%, #1c1c1e);
+  --foreground: #f5f5f7;
+  --card: color-mix(in srgb, var(--primary) 3%, #2c2c2e);
+  --card-foreground: #f5f5f7;
+  --popover: #2c2c2e;
+  --popover-foreground: #f5f5f7;
+  --muted: color-mix(in srgb, var(--primary) 4%, #3a3a3c);
+  --muted-foreground: #98989d;
+  --destructive: #ff453a;
+  --border: color-mix(in srgb, var(--primary) 10%, #3a3a3c);
+  --input: #2c2c2e;
+  --ring: color-mix(in srgb, var(--primary) 45%, transparent);
+
+  --brand-navy: #f5f5f7;
+  --brand-blue: var(--primary);
+  --brand-teal: #64d2ff;
+  --brand-text-soft: #98989d;
+  --brand-surface: var(--card);
+  --brand-surface-soft: color-mix(in srgb, var(--primary) 5%, #3a3a3c);
+  --brand-surface-secondary: var(--card);
+  --brand-surface-tertiary: color-mix(in srgb, var(--primary) 4%, #3a3a3c);
+  --brand-surface-accent: var(--card);
+  --brand-line: color-mix(in srgb, var(--primary) 10%, #3a3a3c);
+  --brand-soft-blue: color-mix(in srgb, var(--primary) 14%, transparent);
+  --brand-soft-teal: rgba(100, 210, 255, 0.14);
+  --brand-soft-orange: rgba(255, 159, 10, 0.16);
+  --brand-soft-rose: rgba(255, 69, 58, 0.16);
+
+  --macos-sidebar-bg: color-mix(in srgb, var(--primary) 4%, #1c1c1e);
+  --macos-content-bg: var(--card);
+  --macos-window-bg: color-mix(in srgb, var(--primary) 3%, #000000);
+  --macos-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.3);
+
+  --sidebar: var(--macos-sidebar-bg);
+  --sidebar-foreground: #f5f5f7;
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: color-mix(in srgb, var(--primary) 18%, transparent);
+  --sidebar-accent-foreground: color-mix(in srgb, var(--primary) 70%, #ffffff);
+  --sidebar-border: color-mix(in srgb, var(--primary) 8%, #3a3a3c);
+  --sidebar-ring: var(--ring);
+}
+
+html.dark[data-accent="ocean"] {
+  --primary: #64d2ff;
+  --accent: #64d2ff;
+}
+
+html.dark[data-accent="mint"] {
+  --primary: #30d158;
+  --accent: #30d158;
+}
+
+html.dark[data-accent="indigo"] {
+  --primary: #5e5ce6;
+  --accent: #5e5ce6;
+}
+
+html.dark[data-accent="purple"] {
+  --primary: #bf5af2;
+  --accent: #bf5af2;
+}
+
+html.dark[data-accent="pink"] {
+  --primary: #ff375f;
+  --accent: #ff375f;
+}
+
+html.dark[data-accent="orange"] {
+  --primary: #ff9f0a;
+  --accent: #ff9f0a;
+  --primary-foreground: #1d1d1f;
+  --accent-foreground: #1d1d1f;
+}
+
+html.dark[data-accent="slate"] {
+  --primary: #98989d;
+  --accent: #98989d;
+  --sidebar-accent-foreground: #f5f5f7;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-tertiary: var(--tertiary);
+  --color-tertiary-foreground: var(--tertiary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--macos-window-bg);
+  color: var(--foreground);
+  font-size: 1rem;
+  letter-spacing: -0.015em;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scale the whole dashboard UI (including fixed px Tailwind classes) */
+.app-shell-root {
+  zoom: var(--app-font-scale, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* ── macOS materials (flat) ── */
+
+.macos-panel {
+  border: 1px solid var(--brand-line);
+  border-radius: 10px;
+  background: var(--macos-content-bg);
+  box-shadow: var(--macos-shadow);
+}
+
+.macos-panel-solid {
+  border: 1px solid var(--brand-line);
+  border-radius: 10px;
+  background: var(--macos-content-bg);
+}
+
+.macos-well {
+  border: 1px solid var(--brand-line);
+  border-radius: 10px;
+  background: var(--brand-surface-soft);
+}
+
+.macos-toolbar {
+  display: flex;
+  min-height: var(--macos-toolbar-h);
+  align-items: center;
+  gap: 0.75rem;
+  border-bottom: 1px solid var(--brand-line);
+  background: color-mix(in srgb, var(--macos-sidebar-bg) 88%, transparent);
+  padding: 0 1.25rem;
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+}
+
+.macos-section-label {
+  margin: 0 0 0.55rem;
+  padding: 0 0.2rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--brand-text-soft);
+}
+
+/* Grouped panels — white/elevated cards on neutral chrome (macOS) */
+.macos-group {
+  overflow: hidden;
+  border: 1px solid var(--brand-line);
+  border-radius: 10px;
+  background: var(--card);
+  box-shadow: var(--macos-shadow);
+}
+
+.macos-group[data-tone],
+.macos-tile[data-tone] {
+  background: var(--card);
+  border-color: var(--brand-line);
+}
+
+.macos-tile {
+  border: 1px solid var(--brand-line);
+  border-radius: 10px;
+  padding: 0.85rem;
+  background: var(--card);
+  box-shadow: var(--macos-shadow);
+}
+
+.macos-group + .macos-group {
+  margin-top: 0;
+}
+
+.macos-row {
+  display: flex;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 0.9rem 1.15rem;
+  border-bottom: 1px solid var(--brand-line);
+}
+
+.macos-row:last-child {
+  border-bottom: none;
+}
+
+.macos-row-label {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.macos-row-title {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--foreground);
+}
+
+.macos-row-sub {
+  font-size: 0.6875rem;
+  line-height: 1.35;
+  color: var(--brand-text-soft);
+}
+
+.macos-row-control {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.macos-browser {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--brand-line);
+  border-radius: 10px;
+  background: var(--macos-content-bg);
+  box-shadow: var(--macos-shadow);
+}
+
+.macos-browser-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  border-bottom: 1px solid var(--brand-line);
+  background: var(--brand-surface-soft);
+  padding: 0.65rem 0.85rem;
+}
+
+.macos-browser-body {
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+}
+
+.macos-browser-footer {
+  border-top: 1px solid var(--brand-line);
+  background: var(--brand-surface-soft);
+}
+
+.macos-chip {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 999px;
+  background: var(--brand-soft-blue);
+  padding: 0.15rem 0.5rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--brand-blue);
+  font-variant-numeric: tabular-nums;
+}
+
+.macos-icon-tile {
+  display: inline-flex;
+  height: 1.75rem;
+  width: 1.75rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  color: #fff;
+  background: var(--primary);
+}
+
+.macos-icon-tile[data-tone="blue"] {
+  background: var(--primary);
+}
+
+.macos-icon-tile[data-tone="teal"] {
+  background: var(--accent);
+}
+
+.macos-icon-tile[data-tone="amber"] {
+  background: var(--brand-amber);
+  color: #1d1d1f;
+}
+
+.macos-icon-tile[data-tone="rose"] {
+  background: var(--destructive);
+}
+
+.macos-icon-tile[data-tone="green"] {
+  background: var(--secondary);
+}
+
+.macos-icon-tile[data-tone="navy"] {
+  background: var(--tertiary);
+}
+
+.macos-list-row {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 7px;
+  padding: 0.45rem 0.6rem;
+  text-align: left;
+  transition: background 0.1s ease;
+}
+
+.macos-list-row:hover {
+  background: color-mix(in srgb, var(--primary) 10%, transparent);
+}
+
+.macos-list-row[data-active="true"] {
+  background: color-mix(in srgb, var(--primary) 18%, transparent);
+  color: var(--primary);
+}
+
+.macos-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.85rem 1rem;
+}
+
+.macos-stat-value {
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--foreground);
+}
+
+.macos-stat-label {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--brand-text-soft);
+}
+
+/* Auth — locked light palette (ignores app dark/accent theme) */
+.auth-page {
+  --auth-inset: clamp(2rem, 4vw, 3.5rem);
+  --auth-ink: #0f2744;
+  --auth-muted: #4a6280;
+  --auth-faint: #6b849e;
+  --auth-line: rgba(59, 130, 246, 0.22);
+  --auth-primary: #3b82f6;
+  --auth-primary-fg: #ffffff;
+  --auth-panel: #eaf2ff;
+  --auth-form-bg: #ffffff;
+  --auth-field: #f3f7fd;
+
+  /* Override theme tokens so dark mode can't bleach this page */
+  --foreground: var(--auth-ink);
+  --card-foreground: var(--auth-ink);
+  --popover-foreground: var(--auth-ink);
+  --muted-foreground: var(--auth-muted);
+  --brand-text-soft: var(--auth-muted);
+  --brand-navy: var(--auth-ink);
+  --brand-line: var(--auth-line);
+  --primary: var(--auth-primary);
+  --primary-foreground: var(--auth-primary-fg);
+  --input: var(--auth-field);
+  --ring: rgba(59, 130, 246, 0.35);
+  --border: var(--auth-line);
+
+  color: var(--auth-ink);
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  background: var(--auth-form-bg);
+}
+
+.auth-visual {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--auth-inset);
+  background: var(--auth-panel);
+  color: var(--auth-ink);
+  animation: auth-enter 0.65s ease-out both;
+}
+
+.auth-constellation-wrap {
+  pointer-events: none;
+  position: absolute;
+  top: 3%;
+  right: 2%;
+  z-index: 1;
+  width: min(42%, 17rem);
+  aspect-ratio: 260 / 300;
+  opacity: 0.5;
+}
+
+.auth-constellation {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.auth-constellation-lines path {
+  fill: none;
+  stroke: rgba(59, 130, 246, 0.22);
+  stroke-width: 0.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.auth-constellation-stars circle {
+  fill: rgba(59, 130, 246, 0.45);
+}
+
+.auth-visual-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: 24rem;
+}
+
+.auth-brand-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.auth-lede {
+  margin: 0;
+  max-width: 22rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--auth-muted);
+}
+
+.auth-visual-footer {
+  margin: 0;
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+  color: var(--auth-faint);
+}
+
+.auth-logo-bg {
+  pointer-events: none;
+  position: absolute;
+  right: -8%;
+  bottom: -12%;
+  width: min(68%, 34rem);
+  aspect-ratio: 1;
+  opacity: 0.12;
+}
+
+.auth-logo-bg-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--auth-inset);
+  background: var(--auth-form-bg);
+  color: var(--auth-ink);
+  animation: auth-enter 0.65s ease-out 0.06s both;
+}
+
+.auth-form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+  width: 100%;
+  max-width: 22rem;
+}
+
+.auth-brand-name,
+.auth-form-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--auth-ink);
+}
+
+.auth-headline {
+  margin: 0;
+  font-size: clamp(2.5rem, 3.6vw, 3.25rem);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 1.06;
+  color: var(--auth-ink);
+}
+
+.auth-form-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  width: 100%;
+}
+
+.auth-form-sub {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--auth-muted);
+}
+
+.auth-form-stack > form {
+  width: 100%;
+}
+
+.auth-page input,
+.auth-page textarea {
+  color: var(--auth-ink) !important;
+  caret-color: var(--auth-ink);
+}
+
+.auth-page input::placeholder,
+.auth-page textarea::placeholder {
+  color: var(--auth-faint) !important;
+  opacity: 1;
+}
+
+.auth-page label {
+  color: var(--auth-muted) !important;
+}
+
+@keyframes auth-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-visual,
+  .auth-form {
+    animation: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .auth-page {
+    --auth-inset: 1.5rem;
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .auth-visual {
+    justify-content: flex-start;
+    min-height: 38vh;
+    padding-bottom: 5rem;
+  }
+
+  .auth-logo-bg {
+    width: min(70%, 18rem);
+    right: -6%;
+    bottom: -18%;
+    opacity: 0.18;
+  }
+
+  .auth-form {
+    justify-content: flex-start;
+    padding-top: 2rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .auth-form-stack,
+  .auth-visual-content {
+    max-width: none;
+  }
+}
+
+/* ── App shell: sidebar + flat content (no nested well) ── */
+
+.app-shell-root {
+  min-height: 100vh;
+  background: var(--macos-window-bg);
+}
+
+.app-shell-main {
+  background: var(--macos-content-bg);
+}
+
+.app-shell-content {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  background: var(--macos-window-bg);
+  display: flex;
+  flex-direction: column;
+}
+
+.app-shell-content > .page-frame {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  flex-direction: column;
+  padding: 1.5rem 1.75rem 2rem;
+}
+
+[data-slot="sidebar-container"] {
+  background: var(--macos-sidebar-bg) !important;
+  border-right: 1px solid var(--brand-line) !important;
+  color: var(--sidebar-foreground) !important;
+}
+
+[data-sidebar="sidebar"] {
+  background: transparent !important;
+  color: var(--sidebar-foreground) !important;
+}
+
+.bg-sidebar {
+  background: var(--sidebar) !important;
+}
+
+.text-sidebar-foreground {
+  color: var(--sidebar-foreground) !important;
+}
+
+[data-slot="sidebar-menu-button"] {
+  color: var(--sidebar-foreground) !important;
+}
+
+[data-slot="sidebar-menu-button"] svg {
+  color: var(--tertiary) !important;
+}
+
+[data-slot="sidebar-menu-button"][data-active="true"] {
+  background: color-mix(in srgb, var(--primary) 20%, transparent) !important;
+  color: var(--primary) !important;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+[data-slot="sidebar-menu-button"][data-active="true"] svg {
+  color: var(--primary) !important;
+}
+
+html.dark [data-slot="sidebar-group-label"],
+html.dark .macos-section-label {
+  color: var(--tertiary);
+}
